@@ -1,0 +1,56 @@
+<div class="zen-captcha flex flex-col items-center gap-1" data-captcha-provider="recaptcha" data-captcha-action="{{ captcha_action }}">
+    {% if recaptcha_version == 'v2' %}
+        <div id="zenRecaptcha-{{ captcha_action }}" class="min-h-[78px]"></div>
+    {% else %}
+        {% set privacy_link %}<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-300">{{ _('Privacy Policy') }}</a>{% endset %}
+        {% set terms_link %}<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-300">{{ _('Terms of Service') }}</a>{% endset %}
+        <p class="text-[11px] text-slate-500 text-center leading-relaxed">
+            {{ _('This site is protected by reCAPTCHA and the Google {privacy} and {terms} apply.') | e | replace('{privacy}', privacy_link) | replace('{terms}', terms_link) }}
+        </p>
+    {% endif %}
+</div>
+<script nonce="{{ script_nonce() }}">
+(function () {
+    const action = {{ captcha_action | tojson }};
+    const siteKey = {{ recaptcha_site_key | tojson }};
+    const version = {{ recaptcha_version | tojson }};
+    const nonce = {{ script_nonce() | tojson }};
+    const lang = {{ (current_locale or '') | tojson }};
+    const base = {{ recaptcha_script_url | tojson }};
+    if (!window.ZenCaptcha) return;
+
+    const whenReady = () => new Promise((resolve) => window.grecaptcha.ready(resolve));
+
+    if (version === 'v3') {
+        const src = base + '?render=' + encodeURIComponent(siteKey) + (lang ? '&hl=' + encodeURIComponent(lang) : '');
+        const ready = ZenCaptcha.loadScript(src, { nonce }).then(whenReady);
+        ZenCaptcha.register(action, {
+            async getToken() {
+                await ready;
+                return await window.grecaptcha.execute(siteKey, { action });
+            },
+            reset() {},
+        });
+        return;
+    }
+
+    const src = base + '?render=explicit' + (lang ? '&hl=' + encodeURIComponent(lang) : '');
+    const container = document.getElementById('zenRecaptcha-' + action);
+    let widgetId = null;
+    const ready = ZenCaptcha.loadScript(src, { nonce }).then(whenReady).then(() => {
+        widgetId = window.grecaptcha.render(container, {
+            sitekey: siteKey,
+            theme: ZenCaptcha.prefersDark() ? 'dark' : 'light',
+        });
+    });
+    ZenCaptcha.register(action, {
+        async getToken() {
+            await ready;
+            return window.grecaptcha.getResponse(widgetId) || null;
+        },
+        reset() {
+            if (widgetId !== null) window.grecaptcha.reset(widgetId);
+        },
+    });
+})();
+</script>
