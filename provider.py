@@ -74,6 +74,9 @@ class RecaptchaProvider:
         result = self._client.post(RECAPTCHA_VERIFY_URL, data)
         if result.get("success") is not True:
             return False
+        from app.core.captcha import is_expected_captcha_hostname
+        if not is_expected_captcha_hostname(result.get("hostname")):
+            return False
         if self._config.version == "v3":
             # v3 scores every request: reject low scores and tokens minted for another form.
             score = result.get("score")
