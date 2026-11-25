@@ -1,0 +1,17 @@
+{
+  "reCAPTCHA Site Key": "Chiave del sito reCAPTCHA",
+  "Public site key from the Google reCAPTCHA admin console.": "Chiave pubblica del sito dalla console di amministrazione di Google reCAPTCHA.",
+  "reCAPTCHA Secret Key": "Chiave segreta reCAPTCHA",
+  "Secret key used by the server to verify responses. Stored encrypted.": "Chiave segreta usata dal server per verificare le risposte. Salvata cifrata.",
+  "reCAPTCHA Version (v2/v3)": "Versione reCAPTCHA (v2/v3)",
+  "'v2' shows the \"I'm not a robot\" checkbox, 'v3' runs invisibly and scores each request. Must match the key type.": "'v2' mostra la casella \"Non sono un robot\", 'v3' è invisibile e assegna un punteggio a ogni richiesta. Deve corrispondere al tipo di chiave.",
+  "reCAPTCHA v3 Minimum Score": "Punteggio minimo reCAPTCHA v3",
+  "v3 only: requests scoring below this value (0.0 - 1.0) are rejected.": "Solo v3: le richieste con punteggio inferiore a questo valore (0.0 - 1.0) vengono rifiutate.",
+  "Protect Login": "Proteggi il login",
+  "Require reCAPTCHA on storefront and backoffice login.": "Richiedi reCAPTCHA al login dello store e del backoffice.",
+  "Protect Registration": "Proteggi la registrazione",
+  "Require reCAPTCHA on customer registration.": "Richiedi reCAPTCHA alla registrazione dei clienti.",
+  "Privacy Policy": "Privacy Policy",
+  "Terms of Service": "Termini di servizio",
+  "This site is protected by reCAPTCHA and the Google {privacy} and {terms} apply.": "Questo sito è protetto da reCAPTCHA e si applicano la {privacy} e i {terms} di Google."
+}
