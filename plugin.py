@@ -27,7 +27,7 @@ class RecaptchaPlugin(BasePlugin):
             {
                 "key": "recaptcha_secret_key",
                 "label": N_("reCAPTCHA Secret Key"),
-                "type": "text",
+                "type": "password",
                 "default": "",
                 "description": N_("Secret key used by the server to verify responses. Stored encrypted."),
             },

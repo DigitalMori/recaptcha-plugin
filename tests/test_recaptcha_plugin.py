@@ -96,3 +96,11 @@ def test_recaptcha_page_widens_csp_for_google(db_session):
     assert "hidden-secret" not in res.text
     csp = res.headers["content-security-policy"]
     assert "https://www.gstatic.com/recaptcha/" in csp and "frame-src 'self' https://www.google.com/recaptcha/" in csp
+
+
+def test_secret_setting_is_a_password_field_the_core_encrypts():
+    from app.core.security import is_sensitive_key
+    from app.plugins.recaptcha.plugin import RecaptchaPlugin
+
+    field = next(item for item in RecaptchaPlugin().get_extra_settings_schema() if item["key"] == "recaptcha_secret_key")
+    assert field["type"] == "password" and is_sensitive_key("recaptcha_secret_key")
